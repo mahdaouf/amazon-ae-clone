@@ -201,8 +201,8 @@ If you'd like to improve the project:
 
 **Hafid Rehman**  
 Bachelor of Engineering in Computer Science & Engineering
-- 📧 Email: hafidars8786@gmail.com
-- 🔗 LinkedIn: https://www.linkedin.com/in/hafidar
+- 📧 Email: mahdaouf123@gmail.com
+- 🔗 LinkedIn: https://www.linkedin.com/in/ibrahim-mahammed-aouf-74a0a3247/
 - 💻 GitHub: https://github.com/hafidars
 
 ---
