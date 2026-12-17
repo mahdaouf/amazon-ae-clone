@@ -34,7 +34,7 @@ The project emphasizes performance, clean UI polish, and ease of deployment—re
 ## 🌐 Live Demo
 
 **Live Website**  
-https://your-live-demo-link.vercel.app
+https://amazon-ae-clone.vercel.app
 
 ---
 
@@ -95,8 +95,8 @@ amazon-ae-clone/
 
 ### Clone Repository
 ```bash
-git clone https://github.com/hafidars/Amazon-Clone-Next.js-.git
-cd Amazon-Clone-Next.js-
+git clone https://github.com/mahdaouf/amazon-ae-clone.git
+cd amazon-ae-clone
 ```
 
 ### Run Locally
@@ -203,7 +203,7 @@ If you'd like to improve the project:
 Bachelor of Engineering in Computer Science & Engineering
 - 📧 Email: mahdaouf123@gmail.com
 - 🔗 LinkedIn: https://www.linkedin.com/in/ibrahim-mahammed-aouf-74a0a3247/
-- 💻 GitHub: https://github.com/hafidars
+- 💻 GitHub: https://github.com/mahdaouf
 
 ---
 
