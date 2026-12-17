@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon.ae — Online Shopping for Electronics, Luggage, Home & More</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: #E3E6E6; color: #0F1111; margin: 0; overflow-x: hidden; }
+    .hero-fade {
+      background: linear-gradient(to bottom, rgba(227,230,230,0) 45%, rgba(227,230,230,0.85) 82%, #E3E6E6 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .amazon-btn-yellow { background: #FFD814; border: 1px solid #FCD200; color: #0F1111; }
+    .amazon-btn-yellow:hover { background: #F7CA00; }
+    .amazon-btn-orange { background: #FFA41C; border: 1px solid #FF8F00; color: #0F1111; }
+    .amazon-btn-orange:hover { background: #FA8900; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY AMAZON HEADER ==================== -->
+  <header class="sticky top-0 z-40 w-full select-none">
+    <!-- Top Bar -->
+    <div class="bg-[#131921] text-white px-2 sm:px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-2 sm:gap-3">
+      <!-- Logo -->
+      <a href="#top" onclick="resetFilters()" class="flex items-end px-2 py-1 rounded border border-transparent hover:border-white shrink-0">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight leading-none">amazon<span class="text-xs sm:text-sm font-semibold text-[#FF9900]">.ae</span></span>
+      </a>
+
+      <!-- Deliver To -->
+      <button onclick="openLocationModal()" class="hidden sm:flex items-center gap-1 px-2 py-1 rounded border border-transparent hover:border-white text-left shrink-0">
+        <svg class="w-4 h-4 mt-2 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="text-[11px] text-gray-300" data-i18n="deliverTo">Deliver to</div>
+          <div id="header-location" class="text-xs font-bold whitespace-nowrap">United Arab Emirates</div>
+        </div>
+      </button>
+
+      <!-- Search Bar -->
+      <form onsubmit="handleSearch(event)" class="flex-1 order-last md:order-none w-full md:w-auto flex h-10 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-[#FF9900] min-w-[200px]">
+        <select id="dept-select" onchange="filterByDepartment(this.value)" class="bg-[#E6E6E6] text-[#0F1111] text-xs px-2 border-r border-gray-300 outline-none hidden sm:block max-w-[130px]">
+          <option value="All">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Luggage">Luggage</option>
+          <option value="Computers">Computers</option>
+          <option value="Home & Kitchen">Home & Kitchen</option>
+          <option value="Fashion">Fashion</option>
+        </select>
+        <input id="search-input" type="text" placeholder="Search Amazon.ae" class="flex-1 px-3 text-sm text-[#0F1111] bg-white outline-none" />
+        <button type="submit" aria-label="Search" class="bg-[#FEBD69] hover:bg-[#F3A847] px-3 sm:px-4 flex items-center justify-center text-[#131921]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1 sm:gap-2 ml-auto shrink-0">
+        <!-- Language Toggle -->
+        <button onclick="toggleLanguage()" class="px-2 py-1.5 rounded border border-transparent hover:border-white text-xs font-bold flex items-center gap-1">
+          <span id="lang-label">العربية</span>
+        </button>
+
+        <!-- Account & Lists -->
+        <button onclick="openAuthOrAccount()" class="px-2 py-1 rounded border border-transparent hover:border-white text-left leading-tight">
+          <div id="header-greeting" class="text-[11px] text-gray-200 whitespace-nowrap">Hello, Sign in</div>
+          <div class="text-xs font-bold whitespace-nowrap flex items-center gap-1">
+            <span data-i18n="accountLists">Account & Lists</span>
+            <span id="sync-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400" title="Synced"></span>
+          </div>
+        </button>
+
+        <!-- Orders -->
+        <button onclick="openOrdersModal()" class="hidden sm:block px-2 py-1 rounded border border-transparent hover:border-white text-left leading-tight">
+          <div class="text-[11px] text-gray-200" data-i18n="returns">Returns</div>
+          <div class="text-xs font-bold whitespace-nowrap" data-i18n="orders">& Orders</div>
+        </button>
+
+        <!-- Wishlist -->
+        <button onclick="openWishlistModal()" class="hidden md:flex items-center gap-1 px-2 py-1 rounded border border-transparent hover:border-white text-xs font-bold">
+          <span>♥</span>
+          <span id="wishlist-count">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button onclick="openCart()" class="flex items-end gap-1 px-2 py-1 rounded border border-transparent hover:border-white relative">
+          <div class="relative">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12m-8 3a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+            </svg>
+            <span id="cart-count" class="absolute -top-1 left-3 bg-[#131921] text-[#FF9900] text-xs font-extrabold px-1 rounded-full">0</span>
+          </div>
+          <span class="hidden sm:inline text-xs font-bold pb-1" data-i18n="cart">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="bg-[#232F3E] text-white text-xs sm:text-sm px-2 sm:px-4 py-1.5 flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <button onclick="openMenuDrawer()" class="flex items-center gap-1 font-bold px-2 py-1 rounded border border-transparent hover:border-white">
+        <span>☰</span> <span data-i18n="all">All</span>
+      </button>
+      <button onclick="filterByDepartment('All')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="todaysDeals">Today's Deals</button>
+      <button onclick="filterByDepartment('Electronics')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="electronics">Electronics</button>
+      <button onclick="filterByDepartment('Luggage')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="luggage">Luggage & Travel</button>
+      <button onclick="filterByDepartment('Computers')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="computers">Computers</button>
+      <button onclick="filterByDepartment('Home & Kitchen')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="homeKitchen">Home & Kitchen</button>
+      <button onclick="filterByDepartment('Fashion')" class="px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="fashion">Fashion</button>
+      <button onclick="openOrdersModal()" class="sm:hidden px-2 py-1 rounded border border-transparent hover:border-white" data-i18n="orders">Orders</button>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="flex-1 w-full max-w-[1500px] mx-auto pb-12">
+
+    <!-- HERO CAROUSEL -->
+    <section class="relative w-full h-[260px] sm:h-[360px] md:h-[440px] overflow-hidden bg-gray-900">
+      <div id="hero-slides" class="relative w-full h-full"></div>
+      <div class="hero-fade absolute inset-0 pointer-events-none"></div>
+
+      <!-- Prev / Next Arrows -->
+      <button onclick="prevHero()" aria-label="Previous slide" class="absolute top-0 bottom-20 left-0 w-10 sm:w-16 flex items-center justify-center text-white hover:bg-black/15 transition">
+        <span class="text-4xl font-light drop-shadow">‹</span>
+      </button>
+      <button onclick="nextHero()" aria-label="Next slide" class="absolute top-0 bottom-20 right-0 w-10 sm:w-16 flex items-center justify-center text-white hover:bg-black/15 transition">
+        <span class="text-4xl font-light drop-shadow">›</span>
+      </button>
+
+      <!-- Indicator Dots -->
+      <div id="hero-dots" class="absolute bottom-20 sm:bottom-28 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10"></div>
+    </section>
+
+    <!-- ROW 1: 4-COLUMN QUADRANT MERCHANDISING CARDS (OVERLAPPING HERO) -->
+    <section class="relative z-10 -mt-14 sm:-mt-24 px-3 sm:px-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Card 1: Gaming & Audio -->
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-3" data-i18n="cardGaming">Electronics & Audio</h2>
+        <div class="grid grid-cols-2 gap-2.5 flex-1">
+          <button onclick="filterByDepartment('Electronics')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Headphones'" alt="Headphones" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Headsets</p>
+          </button>
+          <button onclick="filterByDepartment('Electronics')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Speakers'" alt="Speakers" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Speakers</p>
+          </button>
+          <button onclick="filterByDepartment('Computers')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Keyboards'" alt="Keyboards" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Keyboards</p>
+          </button>
+          <button onclick="filterByDepartment('Computers')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=SSD+%26+Drives'" alt="SSD" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Storage</p>
+          </button>
+        </div>
+        <button onclick="filterByDepartment('Electronics')" class="text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline mt-3 text-left" data-i18n="shopNow">Shop now</button>
+      </div>
+
+      <!-- Card 2: Luggage & Travel -->
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-3" data-i18n="cardLuggage">Travel & Trolley Luggage</h2>
+        <div class="grid grid-cols-2 gap-2.5 flex-1">
+          <button onclick="filterByDepartment('Luggage')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Samsonite'" alt="Samsonite" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Samsonite</p>
+          </button>
+          <button onclick="filterByDepartment('Luggage')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=American+Traveller'" alt="American Traveller" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">American Traveller</p>
+          </button>
+          <button onclick="filterByDepartment('Luggage')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Kaufmann'" alt="Kaufmann" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Kaufmann</p>
+          </button>
+          <button onclick="filterByDepartment('Luggage')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Backpacks'" alt="Backpacks" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Backpacks</p>
+          </button>
+        </div>
+        <button onclick="filterByDepartment('Luggage')" class="text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline mt-3 text-left" data-i18n="seeMore">See more</button>
+      </div>
+
+      <!-- Card 3: Home Essentials -->
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-3" data-i18n="cardHome">Shop for your home</h2>
+        <div class="grid grid-cols-2 gap-2.5 flex-1">
+          <button onclick="filterByDepartment('Home & Kitchen')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Air+Fryer'" alt="Air Fryer" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Air Fryers</p>
+          </button>
+          <button onclick="filterByDepartment('Home & Kitchen')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Coffee'" alt="Coffee" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Espresso</p>
+          </button>
+          <button onclick="filterByDepartment('Home & Kitchen')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1584990347449-a6d0e3c7b4d2?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Cookware'" alt="Cookware" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Cookware</p>
+          </button>
+          <button onclick="filterByDepartment('Home & Kitchen')" class="text-left group">
+            <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x300/f7f8f8/131921?text=Vacuums'" alt="Vacuums" class="w-full aspect-square object-cover rounded border border-gray-100 group-hover:opacity-90" />
+            <p class="text-[11px] mt-1 text-gray-700">Vacuums</p>
+          </button>
+        </div>
+        <button onclick="filterByDepartment('Home & Kitchen')" class="text-xs font-medium text-[#007185] hover:text-[#C7511F] hover:underline mt-3 text-left" data-i18n="discoverMore">Discover more</button>
+      </div>
+
+      <!-- Card 4: Sign In / Account Card -->
+      <div class="flex flex-col gap-4">
+        <div id="hero-account-card" class="bg-white p-4 shadow-sm rounded-sm">
+          <h2 class="text-base sm:text-lg font-bold mb-2" data-i18n="signInBest">Sign in for the best experience</h2>
+          <button onclick="openAuthModal('signin')" class="w-full amazon-btn-yellow rounded-full py-2 text-xs sm:text-sm font-semibold shadow-sm" data-i18n="signInSecurely">Sign in securely</button>
+          <button onclick="openAuthModal('signup')" class="w-full mt-2 text-xs text-[#007185] hover:underline" data-i18n="createAccount">New customer? Create account</button>
+        </div>
+        <div class="bg-white p-4 shadow-sm rounded-sm flex-1 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-[#CC0C39] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm uppercase">Deal of the Day</span>
+            <h3 class="text-sm font-bold mt-2">Up to 45% off Sony & Bose</h3>
+          </div>
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x200/131921/FEBD69?text=Prime+Tech+Savings'" alt="Prime Tech Deals" class="w-full h-28 object-cover rounded mt-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TODAY'S DEALS CAROUSEL SHELF -->
+    <section class="mx-3 sm:mx-5 mt-5 bg-white p-4 sm:p-5 shadow-sm rounded-sm relative">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg sm:text-xl font-bold" data-i18n="dealsTitle">Today's Deals & Lightning Savings</h2>
+        <button onclick="filterByDepartment('All')" class="text-xs sm:text-sm text-[#007185] hover:text-[#C7511F] hover:underline" data-i18n="seeAllDeals">See all deals</button>
+      </div>
+      <div class="relative">
+        <button onclick="scrollShelf('deals-shelf', -320)" aria-label="Scroll left" class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-20 bg-white/95 border border-gray-300 shadow rounded-r items-center justify-center text-2xl hover:bg-gray-50">‹</button>
+        <div id="deals-shelf" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth py-1"></div>
+        <button onclick="scrollShelf('deals-shelf', 320)" aria-label="Scroll right" class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-20 bg-white/95 border border-gray-300 shadow rounded-l items-center justify-center text-2xl hover:bg-gray-50">›</button>
+      </div>
+    </section>
+
+    <!-- ROW 2: SECOND 4-COLUMN MERCHANDISING CARDS -->
+    <section class="px-3 sm:px-5 mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-2">Smartwatches & Trackers</h2>
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/f7f8f8/131921?text=Smartwatches'" alt="Smartwatches" class="w-full aspect-[4/3] object-cover rounded" />
+        <button onclick="filterByDepartment('Electronics')" class="text-xs font-medium text-[#007185] hover:underline mt-3 text-left" data-i18n="shopNow">Shop now</button>
+      </div>
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-2">Fashion Trends</h2>
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/f7f8f8/131921?text=Fashion+2026'" alt="Fashion" class="w-full aspect-[4/3] object-cover rounded" />
+        <button onclick="filterByDepartment('Fashion')" class="text-xs font-medium text-[#007185] hover:underline mt-3 text-left" data-i18n="exploreFashion">Explore fashion</button>
+      </div>
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-2">Workstations & Laptops</h2>
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/f7f8f8/131921?text=Laptops+%26+MacBooks'" alt="Laptops" class="w-full aspect-[4/3] object-cover rounded" />
+        <button onclick="filterByDepartment('Computers')" class="text-xs font-medium text-[#007185] hover:underline mt-3 text-left" data-i18n="shopNow">Shop now</button>
+      </div>
+      <div class="bg-white p-4 shadow-sm rounded-sm flex flex-col">
+        <h2 class="text-base sm:text-lg font-bold mb-2">Cameras & Travel Tech</h2>
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/400x300/f7f8f8/131921?text=Cameras+%26+Gear'" alt="Cameras" class="w-full aspect-[4/3] object-cover rounded" />
+        <button onclick="filterByDepartment('Electronics')" class="text-xs font-medium text-[#007185] hover:underline mt-3 text-left" data-i18n="seeMore">See more</button>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS RIBBON -->
+    <section class="mx-3 sm:mx-5 mt-5 bg-white p-4 sm:p-5 shadow-sm rounded-sm relative">
+      <h2 class="text-lg sm:text-xl font-bold mb-3" data-i18n="bestsellersTitle">Best Sellers in Luggage, Travel & Tech</h2>
+      <div class="relative">
+        <button onclick="scrollShelf('bestsellers-shelf', -300)" aria-label="Scroll left" class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-16 bg-white/95 border border-gray-300 shadow rounded-r items-center justify-center text-2xl">‹</button>
+        <div id="bestsellers-shelf" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth py-1"></div>
+        <button onclick="scrollShelf('bestsellers-shelf', 300)" aria-label="Scroll right" class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-16 bg-white/95 border border-gray-300 shadow rounded-l items-center justify-center text-2xl">›</button>
+      </div>
+    </section>
+
+    <!-- FULL 24-PRODUCT CATALOG -->
+    <section id="catalog-section" class="mx-3 sm:mx-5 mt-5 bg-white p-4 sm:p-5 shadow-sm rounded-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3 mb-4">
+        <div>
+          <h2 id="catalog-title" class="text-lg sm:text-xl font-bold">Featured Products (24)</h2>
+          <p class="text-xs text-gray-500">Prime eligible items with fast delivery across the UAE</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="sort-select" onchange="renderCatalog()" class="text-xs sm:text-sm border border-gray-300 rounded px-2.5 py-1.5 bg-[#F0F2F2] outline-none">
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Avg. Customer Review</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- PRE-FOOTER SIGN-IN STRIP -->
+    <section id="prefooter-signin" class="bg-white border-y border-gray-200 mt-8 py-6 px-4 text-center">
+      <p class="text-sm font-medium mb-2" data-i18n="seePersonalized">See personalized recommendations</p>
+      <button onclick="openAuthModal('signin')" class="amazon-btn-yellow px-12 py-1.5 rounded-full text-xs font-bold shadow-sm" data-i18n="signIn">Sign in</button>
+      <p class="text-xs mt-2">
+        <span data-i18n="newCustomer">New customer?</span>
+        <button onclick="openAuthModal('signup')" class="text-[#007185] hover:underline font-medium" data-i18n="startHere">Start here.</button>
+      </p>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="text-white mt-auto">
+    <a href="#top" class="block bg-[#37475A] hover:bg-[#485769] text-center text-xs py-3.5 font-medium" data-i18n="backToTop">Back to top</a>
+    <div class="bg-[#232F3E] px-6 py-10">
+      <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs text-gray-300">
+        <div>
+          <h4 class="text-white font-bold mb-2">Get to Know Us</h4>
+          <ul class="space-y-1.5"><li>About Amazon.ae</li><li>Careers</li><li>Press Releases</li><li>Amazon Science</li></ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-2">Shop with Us</h4>
+          <ul class="space-y-1.5"><li>Your Account</li><li>Your Orders</li><li>Your Lists</li><li>Prime Membership</li></ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-2">Make Money with Us</h4>
+          <ul class="space-y-1.5"><li>Sell on Amazon.ae</li><li>Fulfillment by Amazon</li><li>Advertise Your Products</li></ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-2">Let Us Help You</h4>
+          <ul class="space-y-1.5"><li>Shipping & Delivery</li><li>Returns & Replacements</li><li>Help Center</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#131921] text-center text-[11px] text-gray-400 py-4 px-4">
+      © 2026 Amazon.ae Clone Demo — Deployed cleanly as a single-file storefront.
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#131921] text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-xl hidden"></div>
+
+  <!-- ==================== SLIDE-OVER MENU DRAWER ==================== -->
+  <div id="menu-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeMenuDrawer()" class="absolute inset-0 bg-black/60"></div>
+    <aside class="relative w-72 sm:w-80 max-w-[85vw] h-full bg-white flex flex-col shadow-2xl">
+      <div class="bg-[#232F3E] text-white px-5 py-3.5 flex items-center justify-between">
+        <span class="font-bold text-base" id="drawer-greeting">Hello, Sign in</span>
+        <button onclick="closeMenuDrawer()" class="text-2xl leading-none">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto py-3 text-sm divide-y divide-gray-200">
+        <div class="px-5 pb-3">
+          <h3 class="font-bold text-xs uppercase text-gray-500 mb-2">Shop By Department</h3>
+          <button onclick="filterByDepartment('All'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">All Departments</button>
+          <button onclick="filterByDepartment('Electronics'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Electronics</button>
+          <button onclick="filterByDepartment('Luggage'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Luggage & Travel</button>
+          <button onclick="filterByDepartment('Computers'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Computers</button>
+          <button onclick="filterByDepartment('Home & Kitchen'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Home & Kitchen</button>
+          <button onclick="filterByDepartment('Fashion'); closeMenuDrawer()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Fashion</button>
+        </div>
+        <div class="px-5 pt-3">
+          <h3 class="font-bold text-xs uppercase text-gray-500 mb-2">Account & Settings</h3>
+          <button onclick="closeMenuDrawer(); openOrdersModal()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Your Orders</button>
+          <button onclick="closeMenuDrawer(); openWishlistModal()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Your Wish List</button>
+          <button onclick="closeMenuDrawer(); openLocationModal()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Change Delivery Location</button>
+          <button onclick="closeMenuDrawer(); toggleLanguage()" class="block w-full text-left py-2 hover:bg-gray-100 rounded px-2">Switch Language (EN / العربية)</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-black/60"></div>
+    <aside class="absolute top-0 right-0 w-full max-w-md h-full bg-white flex flex-col shadow-2xl">
+      <div class="px-4 py-3.5 border-b border-gray-200 flex items-center justify-between bg-[#F0F2F2]">
+        <h2 class="text-base font-bold" data-i18n="shoppingCart">Shopping Cart</h2>
+        <button onclick="closeCart()" class="text-2xl leading-none px-1">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="border-t border-gray-200 p-4 bg-gray-50 space-y-3">
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="Promo code (try PRIME10)" class="flex-1 border border-gray-300 rounded px-2.5 py-1.5 text-xs outline-none bg-white" />
+          <button onclick="applyPromo()" class="bg-[#232F3E] text-white text-xs font-semibold px-3 py-1.5 rounded">Apply</button>
+        </div>
+        <div id="cart-summary" class="text-sm space-y-1"></div>
+        <button onclick="openCheckoutModal()" class="w-full amazon-btn-yellow rounded-full py-2.5 text-sm font-bold shadow-sm" data-i18n="proceedCheckout">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div onclick="closeProductModal()" class="absolute inset-0 bg-black/65"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <button onclick="closeProductModal()" class="absolute top-3 right-4 text-2xl text-gray-500 hover:text-black">&times;</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LOCATION MODAL ==================== -->
+  <div id="location-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeLocationModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-xl max-w-sm w-full overflow-hidden">
+      <div class="bg-[#F0F2F2] px-4 py-3 font-bold text-sm flex justify-between items-center border-b">
+        <span>Choose your location</span>
+        <button onclick="closeLocationModal()" class="text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-4 space-y-2 text-sm">
+        <button onclick="setLocation('United Arab Emirates', true)" class="w-full text-left px-3 py-2 border rounded hover:bg-gray-50">🇦🇪 United Arab Emirates</button>
+        <button onclick="setLocation('Saudi Arabia', true)" class="w-full text-left px-3 py-2 border rounded hover:bg-gray-50">🇸🇦 Saudi Arabia</button>
+        <button onclick="setLocation('India', true)" class="w-full text-left px-3 py-2 border rounded hover:bg-gray-50">🇮🇳 India</button>
+        <button onclick="setLocation('United Kingdom', true)" class="w-full text-left px-3 py-2 border rounded hover:bg-gray-50">🇬🇧 United Kingdom</button>
+        <button onclick="setLocation('United States', true)" class="w-full text-left px-3 py-2 border rounded hover:bg-gray-50">🇺🇸 United States</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH MODAL (SIGN IN / SIGN UP) ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeAuthModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-md w-full p-6">
+      <button onclick="closeAuthModal()" class="absolute top-3 right-4 text-2xl text-gray-500">&times;</button>
+      <div class="text-center mb-4">
+        <span class="text-2xl font-extrabold">amazon<span class="text-[#FF9900]">.ae</span></span>
+      </div>
+      <div class="flex border-b mb-4 text-sm font-semibold">
+        <button id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 pb-2 border-b-2 border-[#FF9900] text-[#0F1111]">Sign In</button>
+        <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 pb-2 border-b-2 border-transparent text-gray-500">Create Account</button>
+      </div>
+      <div id="auth-error" class="hidden mb-3 bg-red-50 border border-red-300 text-red-700 text-xs px-3 py-2 rounded"></div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" onsubmit="handleSignInSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">Email address</label>
+          <input id="signin-email" type="email" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#FF9900]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Password</label>
+          <input id="signin-password" type="password" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#FF9900]" />
+        </div>
+        <button type="submit" class="w-full amazon-btn-yellow py-2 rounded-full text-sm font-bold">Sign In</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" onsubmit="handleSignUpSubmit(event)" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-bold mb-1">Your name</label>
+          <input id="signup-name" type="text" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#FF9900]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Email address</label>
+          <input id="signup-email" type="email" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#FF9900]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Password (min 4 chars)</label>
+          <input id="signup-password" type="password" minlength="4" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#FF9900]" />
+        </div>
+        <button type="submit" class="w-full amazon-btn-yellow py-2 rounded-full text-sm font-bold">Create your Amazon account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT PROFILE MODAL ==================== -->
+  <div id="account-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeAccountModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-md w-full p-6">
+      <button onclick="closeAccountModal()" class="absolute top-3 right-4 text-2xl text-gray-500">&times;</button>
+      <h2 class="text-lg font-bold mb-1">Your Account</h2>
+      <p id="account-info" class="text-xs text-gray-600 mb-3"></p>
+      <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Cloud Sync Active</span>
+      </div>
+      <div class="space-y-2 text-sm">
+        <button onclick="closeAccountModal(); openOrdersModal()" class="w-full text-left px-4 py-2.5 border rounded hover:bg-gray-50 font-medium">📦 Your Orders & Returns</button>
+        <button onclick="closeAccountModal(); openWishlistModal()" class="w-full text-left px-4 py-2.5 border rounded hover:bg-gray-50 font-medium">♥ Your Wish List</button>
+        <button onclick="handleSignOut()" class="w-full text-center px-4 py-2.5 bg-red-50 text-red-700 border border-red-200 rounded font-bold hover:bg-red-100 mt-3">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WISHLIST MODAL ==================== -->
+  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeWishlistModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h2 class="text-lg font-bold">Your Wish List</h2>
+        <button onclick="closeWishlistModal()" class="text-2xl">&times;</button>
+      </div>
+      <div id="wishlist-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h2 class="text-lg font-bold">Checkout</h2>
+        <button onclick="closeCheckoutModal()" class="text-2xl">&times;</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="bg-gray-50 border rounded p-3">
+          <div class="text-xs font-bold uppercase text-gray-500 mb-1">1. Delivery Address</div>
+          <div id="checkout-address" class="font-medium"></div>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase text-gray-500 mb-2">2. Payment Method</div>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 border rounded p-2.5 cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment-method" value="Credit / Debit Card" checked />
+              <span>💳 Credit / Debit Card</span>
+            </label>
+            <label class="flex items-center gap-2 border rounded p-2.5 cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment-method" value="Tabby (4 interest-free payments)" />
+              <span>🟢 Tabby (4 interest-free payments)</span>
+            </label>
+            <label class="flex items-center gap-2 border rounded p-2.5 cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment-method" value="Apple Pay" />
+              <span> Apple Pay</span>
+            </label>
+            <label class="flex items-center gap-2 border rounded p-2.5 cursor-pointer hover:bg-gray-50">
+              <input type="radio" name="payment-method" value="Cash on Delivery (COD)" />
+              <span>💵 Cash on Delivery (COD)</span>
+            </label>
+          </div>
+        </div>
+        <div id="checkout-total-box" class="bg-[#F7F8F8] border rounded p-3 flex justify-between font-bold"></div>
+        <button onclick="confirmPlaceOrder()" class="w-full amazon-btn-orange rounded-full py-2.5 font-bold shadow-sm">Place Your Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDERS & RETURNS MODAL ==================== -->
+  <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeOrdersModal()" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h2 class="text-lg font-bold">Your Orders & Returns</h2>
+        <button onclick="closeOrdersModal()" class="text-2xl">&times;</button>
+      </div>
+      <div id="orders-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CORE STOREFRONT SCRIPT ==================== -->
+  <script>
+    const PRODUCTS = [
+      { id: 1, title: "Sony WH-1000XM5 Wireless Noise Canceling Headphones", dept: "Electronics", price: 1149, listPrice: 1499, rating: 4.8, reviews: 4218, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" },
+      { id: 2, title: "Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C)", dept: "Electronics", price: 799, listPrice: 949, rating: 4.9, reviews: 8910, prime: true, badge: "Amazon's Choice", img: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=500&q=80" },
+      { id: 3, title: "Samsonite C-Lite Spinner 75cm Hardside Trolley Luggage", dept: "Luggage", price: 1690, listPrice: 2100, rating: 4.7, reviews: 612, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=500&q=80" },
+      { id: 4, title: "American Traveller Curio 3-Piece Expandable Luggage Set", dept: "Luggage", price: 899, listPrice: 1299, rating: 4.6, reviews: 1120, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1581553680321-4fffae59fccd?auto=format&fit=crop&w=500&q=80" },
+      { id: 5, title: "Kaufmann Aluminum Frame Carry-On Trolley Suitcase 55cm", dept: "Luggage", price: 649, listPrice: 899, rating: 4.7, reviews: 394, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=500&q=80" },
+      { id: 6, title: "Bose QuietComfort Ultra Bluetooth Headphones", dept: "Electronics", price: 1399, listPrice: 1699, rating: 4.8, reviews: 1940, prime: true, badge: "", img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80" },
+      { id: 7, title: "Apple MacBook Air 13-inch M3 Chip 256GB SSD", dept: "Computers", price: 4199, listPrice: 4599, rating: 4.9, reviews: 2301, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=500&q=80" },
+      { id: 8, title: "Keychron Q1 Pro Wireless Custom Mechanical Keyboard", dept: "Computers", price: 729, listPrice: 849, rating: 4.7, reviews: 512, prime: true, badge: "", img: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=500&q=80" },
+      { id: 9, title: "Samsung T7 Shield 2TB Portable External SSD", dept: "Computers", price: 549, listPrice: 729, rating: 4.8, reviews: 3180, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=500&q=80" },
+      { id: 10, title: "Ninja Foodi Dual Zone 9.5L Air Fryer AF400", dept: "Home & Kitchen", price: 699, listPrice: 999, rating: 4.8, reviews: 5432, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=500&q=80" },
+      { id: 11, title: "Le Creuset Signature Cast Iron Round Dutch Oven 24cm", dept: "Home & Kitchen", price: 1199, listPrice: 1450, rating: 4.9, reviews: 874, prime: true, badge: "", img: "https://images.unsplash.com/photo-1584990347449-a6d0e3c7b4d2?auto=format&fit=crop&w=500&q=80" },
+      { id: 12, title: "De'Longhi Dedica Style Espresso Coffee Machine", dept: "Home & Kitchen", price: 649, listPrice: 899, rating: 4.6, reviews: 2890, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=500&q=80" },
+      { id: 13, title: "Fujifilm X-S20 Mirrorless Camera Body with 15-45mm Lens", dept: "Electronics", price: 4899, listPrice: 5499, rating: 4.8, reviews: 287, prime: true, badge: "", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=500&q=80" },
+      { id: 14, title: "Anker 737 Power Bank 24,000mAh 140W GaN Fast Charge", dept: "Electronics", price: 379, listPrice: 529, rating: 4.8, reviews: 4120, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=500&q=80" },
+      { id: 15, title: "Dyson V15 Detect Absolute Cordless Vacuum Cleaner", dept: "Home & Kitchen", price: 2599, listPrice: 2999, rating: 4.7, reviews: 1650, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=500&q=80" },
+      { id: 16, title: "Ray-Ban Classic Aviator Polarized Sunglasses", dept: "Fashion", price: 529, listPrice: 699, rating: 4.6, reviews: 3320, prime: true, badge: "", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=500&q=80" },
+      { id: 17, title: "Nike Air Zoom Pegasus 41 Running Shoes", dept: "Fashion", price: 449, listPrice: 599, rating: 4.7, reviews: 2150, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" },
+      { id: 18, title: "Casio G-Shock Tough Solar Digital Watch", dept: "Fashion", price: 499, listPrice: 649, rating: 4.8, reviews: 1840, prime: true, badge: "", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" },
+      { id: 19, title: "Logitech MX Master 3S Wireless Performance Mouse", dept: "Computers", price: 329, listPrice: 449, rating: 4.9, reviews: 6780, prime: true, badge: "Amazon's Choice", img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=500&q=80" },
+      { id: 20, title: "LG UltraGear 27-inch QHD 165Hz Gaming Monitor", dept: "Computers", price: 999, listPrice: 1399, rating: 4.7, reviews: 1123, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80" },
+      { id: 21, title: "Tumi Alpha 3 Brief Pack Travel Laptop Backpack", dept: "Luggage", price: 1850, listPrice: 2200, rating: 4.8, reviews: 429, prime: true, badge: "", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" },
+      { id: 22, title: "Nespresso Vertuo Pop Coffee Maker by Krups", dept: "Home & Kitchen", price: 399, listPrice: 549, rating: 4.5, reviews: 1320, prime: true, badge: "Deal", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" },
+      { id: 23, title: "Fossil Gen 6 Stainless Steel Smartwatch", dept: "Fashion", price: 799, listPrice: 1099, rating: 4.4, reviews: 780, prime: true, badge: "", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80" },
+      { id: 24, title: "JBL Charge 5 Portable Waterproof Bluetooth Speaker", dept: "Electronics", price: 479, listPrice: 649, rating: 4.8, reviews: 9240, prime: true, badge: "Best Seller", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=500&q=80" }
+    ];
+
+    const HERO_SLIDES = [
+      { title: "Prime Tech & Electronics Sale", subtitle: "Save up to 40% on Sony, Apple, Bose & Samsung", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=80", bg: "linear-gradient(120deg, rgba(15,32,39,0.88) 0%, rgba(32,58,67,0.65) 55%, rgba(44,83,100,0.4) 100%)", cta: "Shop Electronics", dept: "Electronics" },
+      { title: "Travel Ready: Luggage & Trolleys", subtitle: "Top deals on Samsonite, American Traveller & Kaufmann", img: "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?auto=format&fit=crop&w=1600&q=80", bg: "linear-gradient(120deg, rgba(30,60,114,0.88) 0%, rgba(42,82,152,0.55) 100%)", cta: "Shop Luggage", dept: "Luggage" },
+      { title: "Upgrade Your Home & Kitchen", subtitle: "Air fryers, espresso machines, cookware & vacuums", img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=80", bg: "linear-gradient(120deg, rgba(58,28,113,0.85) 0%, rgba(215,109,119,0.55) 100%)", cta: "Explore Home", dept: "Home & Kitchen" },
+      { title: "Workstations & Pro Accessories", subtitle: "MacBooks, SSDs, mechanical keyboards & monitors", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=80", bg: "linear-gradient(120deg, rgba(20,30,48,0.88) 0%, rgba(36,59,85,0.5) 100%)", cta: "Shop Computers", dept: "Computers" },
+      { title: "Fresh Season Fashion Drops", subtitle: "Sunglasses, sneakers & smartwatches with free Prime delivery", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80", bg: "linear-gradient(120deg, rgba(66,39,90,0.85) 0%, rgba(115,75,109,0.5) 100%)", cta: "Shop Fashion", dept: "Fashion" }
+    ];
+
+    const I18N = {
+      en: {
+        deliverTo: "Deliver to", accountLists: "Account & Lists", returns: "Returns", orders: "& Orders", cart: "Cart",
+        all: "All", todaysDeals: "Today's Deals", electronics: "Electronics", luggage: "Luggage & Travel",
+        computers: "Computers", homeKitchen: "Home & Kitchen", fashion: "Fashion",
+        cardGaming: "Electronics & Audio", cardLuggage: "Travel & Trolley Luggage", cardHome: "Shop for your home",
+        shopNow: "Shop now", seeMore: "See more", discoverMore: "Discover more", exploreFashion: "Explore fashion",
+        signInBest: "Sign in for the best experience", signInSecurely: "Sign in securely",
+        createAccount: "New customer? Create account", dealsTitle: "Today's Deals & Lightning Savings",
+        seeAllDeals: "See all deals", bestsellersTitle: "Best Sellers in Luggage, Travel & Tech",
+        seePersonalized: "See personalized recommendations", signIn: "Sign in", newCustomer: "New customer?",
+        startHere: "Start here.", backToTop: "Back to top", shoppingCart: "Shopping Cart", proceedCheckout: "Proceed to Checkout"
+      },
+      ar: {
+        deliverTo: "التوصيل إلى", accountLists: "الحساب والقوائم", returns: "المرتجعات", orders: "والطلبات", cart: "العربة",
+        all: "الكل", todaysDeals: "عروض اليوم", electronics: "إلكترونيات", luggage: "حقائب السفر",
+        computers: "الكمبيوتر", homeKitchen: "المنزل والمطبخ", fashion: "الأزياء",
+        cardGaming: "الإلكترونيات والصوتيات", cardLuggage: "حقائب وعربات السفر", cardHome: "مستلزمات منزلك",
+        shopNow: "تسوق الآن", seeMore: "شاهد المزيد", discoverMore: "اكتشف المزيد", exploreFashion: "تصفح الأزياء",
+        signInBest: "سجل الدخول لأفضل تجربة", signInSecurely: "تسجيل الدخول بأمان",
+        createAccount: "عميل جديد؟ أنشئ حساباً", dealsTitle: "عروض اليوم والتخفيضات السريعة",
+        seeAllDeals: "عرض جميع العروض", bestsellersTitle: "الأكثر مبيعاً في السفر والتقنية",
+        seePersonalized: "شاهد التوصيات المخصصة لك", signIn: "تسجيل الدخول", newCustomer: "عميل جديد؟",
+        startHere: "ابدأ من هنا.", backToTop: "العودة للأعلى", shoppingCart: "عربة التسوق", proceedCheckout: "إتمام الشراء"
+      }
+    };
+
+    const CANCEL_REASONS = [
+      "Ordered by mistake",
+      "Found a better price elsewhere",
+      "Estimated delivery time is too long",
+      "Need to change shipping address / payment method",
+      "Other reason"
+    ];
+
+    window.state = {
+      lang: 'en',
+      heroIndex: 0,
+      department: 'All',
+      search: '',
+      location: 'United Arab Emirates',
+      user: null,
+      cart: [],
+      wishlist: [],
+      orders: [],
+      reviewsByProduct: {},
+      promoApplied: false
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = state.lang === 'en' ? 'العربية' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+      updateAuthUI();
+    }
+
+    // HERO CAROUSEL
+    function renderHero() {
+      const container = document.getElementById('hero-slides');
+      const dots = document.getElementById('hero-dots');
+      container.innerHTML = HERO_SLIDES.map((s, idx) => `
+        <div class="absolute inset-0 transition-opacity duration-500 ${idx === state.heroIndex ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'}">
+          <img src="${s.img}" alt="${s.title}" class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="absolute inset-0" style="background:${s.bg}"></div>
+          <div class="relative z-10 max-w-6xl mx-auto px-8 sm:px-16 pt-10 sm:pt-16 text-white">
+            <span class="inline-block bg-[#FF9900] text-[#131921] text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded uppercase mb-2">Amazon.ae Prime</span>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold max-w-xl leading-tight drop-shadow">${s.title}</h1>
+            <p class="text-sm sm:text-lg text-gray-100 mt-2 max-w-lg drop-shadow">${s.subtitle}</p>
+            <button onclick="filterByDepartment('${s.dept}')" class="mt-4 amazon-btn-yellow rounded-full px-6 py-2 text-xs sm:text-sm font-bold shadow">${s.cta}</button>
+          </div>
+        </div>
+      `).join('');
+      dots.innerHTML = HERO_SLIDES.map((_, idx) => `
+        <button onclick="goHero(${idx})" aria-label="Slide ${idx+1}" class="w-2.5 h-2.5 rounded-full transition ${idx === state.heroIndex ? 'bg-[#FF9900] scale-125' : 'bg-white/60'}"></button>
+      `).join('');
+    }
+    function nextHero() { state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length; renderHero(); }
+    function prevHero() { state.heroIndex = (state.heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHero(); }
+    function goHero(i) { state.heroIndex = i; renderHero(); }
+
+    // SHELVES
+    function scrollShelf(id, delta) {
+      document.getElementById(id).scrollBy({ left: delta, behavior: 'smooth' });
+    }
+    function renderShelves() {
+      const deals = PRODUCTS.filter(p => p.listPrice > p.price).slice(0, 12);
+      document.getElementById('deals-shelf').innerHTML = deals.map(p => {
+        const pct = Math.round((1 - p.price / p.listPrice) * 100);
+        return `
+          <div class="w-44 sm:w-48 shrink-0 border border-gray-100 rounded p-2.5 hover:shadow-md transition flex flex-col">
+            <img onclick="openProductModal(${p.id})" src="${p.img}" alt="${p.title}" class="w-full h-36 object-cover rounded cursor-pointer mb-2" />
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="bg-[#CC0C39] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm">${pct}% off</span>
+              <span class="text-[#CC0C39] text-[10px] font-bold">Limited time</span>
+            </div>
+            <p onclick="openProductModal(${p.id})" class="text-xs font-medium line-clamp-2 cursor-pointer hover:text-[#C7511F] flex-1">${p.title}</p>
+            <div class="text-sm font-bold mt-1">AED ${p.price.toLocaleString()}</div>
+            <button onclick="addToCart(${p.id})" class="mt-2 w-full amazon-btn-yellow rounded-full py-1 text-[11px] font-bold">Add to Cart</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('bestsellers-shelf').innerHTML = PRODUCTS.slice(0, 14).map(p => `
+        <button onclick="openProductModal(${p.id})" class="w-36 shrink-0 group text-left">
+          <img src="${p.img}" alt="${p.title}" class="w-36 h-36 object-cover rounded border border-gray-100 group-hover:shadow" />
+          <div class="text-[11px] font-semibold mt-1 line-clamp-2">${p.title}</div>
+        </button>
+      `).join('');
+    }
+
+    // CATALOG
+    function renderCatalog() {
+      const sort = document.getElementById('sort-select').value;
+      let list = PRODUCTS.filter(p => {
+        const matchDept = state.department === 'All' || p.dept === state.department;
+        const matchSearch = !state.search || p.title.toLowerCase().includes(state.search.toLowerCase()) || p.dept.toLowerCase().includes(state.search.toLowerCase());
+        return matchDept && matchSearch;
+      });
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('catalog-title').textContent = `${state.department === 'All' ? 'Featured Products' : state.department} (${list.length})`;
+      document.getElementById('product-grid').innerHTML = list.map(p => {
+        const saved = state.wishlist.includes(p.id);
+        return `
+          <div class="border border-gray-200 rounded p-3 flex flex-col hover:shadow-md transition relative bg-white">
+            ${p.badge ? `<span class="absolute top-2 left-2 z-10 bg-[#232F3E] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm">${p.badge}</span>` : ''}
+            <button onclick="toggleWishlist(${p.id})" aria-label="Save to Wish List" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/90 border border-gray-200 flex items-center justify-center text-base ${saved ? 'text-red-500' : 'text-gray-400'}">
+              ${saved ? '♥' : '♡'}
+            </button>
+            <img onclick="openProductModal(${p.id})" src="${p.img}" alt="${p.title}" class="w-full aspect-square object-cover rounded cursor-pointer mb-3" />
+            <h3 onclick="openProductModal(${p.id})" class="text-sm font-medium line-clamp-2 cursor-pointer hover:text-[#C7511F] flex-1">${p.title}</h3>
+            <div class="text-xs text-[#FFA41C] mt-1">
+              ${'★'.repeat(Math.round(p.rating))}
+              <span class="text-[#007185] ml-1">${p.rating} (${p.reviews.toLocaleString()})</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-lg font-bold">AED ${p.price.toLocaleString()}</span>
+              ${p.listPrice > p.price ? `<span class="text-xs text-gray-500 line-through">AED ${p.listPrice.toLocaleString()}</span>` : ''}
+            </div>
+            <div class="text-[11px] font-bold text-[#00A8E1] mt-0.5">✓ prime <span class="text-gray-500 font-normal">FREE Delivery</span></div>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <button onclick="addToCart(${p.id})" class="amazon-btn-yellow rounded-full py-1.5 text-xs font-bold">Add to Cart</button>
+              <button onclick="buyNow(${p.id})" class="amazon-btn-orange rounded-full py-1.5 text-xs font-bold">Buy Now</button>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p class="col-span-full text-center py-8 text-gray-500 text-sm">No matching products found.</p>`;
+    }
+
+    function filterByDepartment(dept) {
+      state.department = dept;
+      document.getElementById('dept-select').value = dept;
+      renderCatalog();
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    function handleSearch(e) {
+      e.preventDefault();
+      state.search = document.getElementById('search-input').value.trim();
+      renderCatalog();
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    function resetFilters() {
+      state.department = 'All';
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('dept-select').value = 'All';
+      renderCatalog();
+    }
+
+    // CART
+    function addToCart(id) {
+      const existing = state.cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      updateCartUI();
+      if (window.persistUserState) window.persistUserState();
+      showToast('Added to Cart');
+    }
+    function buyNow(id) {
+      if (!state.user) {
+        showToast('Please sign in or create an account to buy.');
+        openAuthModal('signin');
+        return;
+      }
+      addToCart(id);
+      openCheckoutModal();
+    }
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      updateCartUI();
+      if (window.persistUserState) window.persistUserState();
+    }
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, ci) => {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        return sum + (p ? p.price * ci.qty : 0);
+      }, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
+      return { subtotal, discount, total: subtotal - discount };
+    }
+    function updateCartUI() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      const body = document.getElementById('cart-items');
+      if (state.cart.length === 0) {
+        body.innerHTML = `<div class="text-center py-12 text-gray-500 text-sm">Your Amazon Cart is empty.</div>`;
+      } else {
+        body.innerHTML = state.cart.map(ci => {
+          const p = PRODUCTS.find(x => x.id === ci.id);
+          if (!p) return '';
+          return `
+            <div class="flex gap-3 border-b pb-3">
+              <img src="${p.img}" alt="${p.title}" class="w-16 h-16 object-cover rounded border" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-semibold line-clamp-2">${p.title}</div>
+                <div class="text-sm font-bold mt-1">AED ${p.price.toLocaleString()}</div>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 border rounded bg-gray-100 text-xs font-bold">-</button>
+                  <span class="text-xs font-bold">${ci.qty}</span>
+                  <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 border rounded bg-gray-100 text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      const { subtotal, discount, total } = getCartTotals();
+      document.getElementById('cart-summary').innerHTML = `
+        <div class="flex justify-between"><span>Subtotal (${count} items):</span><span>AED ${subtotal.toLocaleString()}</span></div>
+        ${discount ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Promo (PRIME10):</span><span>- AED ${discount.toLocaleString()}</span></div>` : ''}
+        <div class="flex justify-between text-base font-extrabold border-t pt-1"><span>Total:</span><span>AED ${total.toLocaleString()}</span></div>
+      `;
+    }
+    function applyPromo() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (code === 'PRIME10') {
+        state.promoApplied = true;
+        updateCartUI();
+        showToast('PRIME10 applied: 10% off!');
+      } else {
+        showToast('Invalid promo code. Try PRIME10.');
+      }
+    }
+    function openCart() { document.getElementById('cart-drawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cart-drawer').classList.add('hidden'); }
+
+    // WISHLIST
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter(x => x !== id);
+        showToast('Removed from Wish List');
+      } else {
+        state.wishlist.push(id);
+        showToast('Saved to Wish List');
+      }
+      updateWishlistBadges();
+      renderCatalog();
+      if (window.persistUserState) window.persistUserState();
+    }
+    function updateWishlistBadges() {
+      document.getElementById('wishlist-count').textContent = state.wishlist.length;
+    }
+    function openWishlistModal() {
+      const body = document.getElementById('wishlist-body');
+      const items = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      body.innerHTML = items.length === 0
+        ? `<p class="text-sm text-gray-500 py-8 text-center">Your Wish List is empty.</p>`
+        : items.map(p => `
+          <div class="flex gap-3 items-center border rounded p-3">
+            <img src="${p.img}" alt="${p.title}" class="w-16 h-16 object-cover rounded" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold line-clamp-2">${p.title}</div>
+              <div class="text-sm font-bold">AED ${p.price.toLocaleString()}</div>
+            </div>
+            <button onclick="addToCart(${p.id})" class="amazon-btn-yellow rounded-full px-3 py-1.5 text-xs font-bold">Add to Cart</button>
+            <button onclick="toggleWishlist(${p.id}); openWishlistModal()" class="text-xs text-red-600 font-semibold">Remove</button>
+          </div>
+        `).join('');
+      const m = document.getElementById('wishlist-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeWishlistModal() {
+      const m = document.getElementById('wishlist-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // PRODUCT MODAL & REVIEWS
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const reviews = state.reviewsByProduct[id] || [];
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <img src="${p.img}" alt="${p.title}" class="w-full aspect-square object-cover rounded border" />
+          <div class="flex flex-col">
+            <span class="text-xs text-[#007185] font-semibold">${p.dept}</span>
+            <h2 class="text-lg font-bold mt-1">${p.title}</h2>
+            <div class="text-sm text-[#FFA41C] mt-1">${'★'.repeat(Math.round(p.rating))} <span class="text-[#007185]">${p.rating} (${p.reviews.toLocaleString()} ratings)</span></div>
+            <div class="text-2xl font-bold mt-3">AED ${p.price.toLocaleString()}</div>
+            ${p.listPrice > p.price ? `<div class="text-xs text-gray-500">List Price: <span class="line-through">AED ${p.listPrice.toLocaleString()}</span></div>` : ''}
+            <p class="text-xs text-gray-600 mt-3 leading-relaxed">In Stock. Ships from Amazon.ae with Prime fast delivery and 15-day hassle-free returns.</p>
+            <div class="flex gap-2 mt-4">
+              <button onclick="addToCart(${p.id}); closeProductModal()" class="flex-1 amazon-btn-yellow rounded-full py-2 text-xs font-bold">Add to Cart</button>
+              <button onclick="closeProductModal(); buyNow(${p.id})" class="flex-1 amazon-btn-orange rounded-full py-2 text-xs font-bold">Buy Now</button>
+            </div>
+            <div class="mt-5 border-t pt-3">
+              <h3 class="text-xs font-bold uppercase text-gray-600 mb-2">Customer Reviews (${reviews.length})</h3>
+              <div class="space-y-2 max-h-28 overflow-y-auto mb-2">
+                ${reviews.map(r => `<div class="text-xs bg-gray-50 p-2 rounded"><b>${r.author}:</b> ${r.text}</div>`).join('') || `<p class="text-xs text-gray-400">No custom reviews yet.</p>`}
+              </div>
+              <form onsubmit="submitReview(event, ${p.id})" class="flex gap-2">
+                <input id="review-input-${p.id}" type="text" required placeholder="Write a review..." class="flex-1 border rounded px-2 py-1 text-xs outline-none" />
+                <button type="submit" class="bg-[#232F3E] text-white text-xs px-3 py-1 rounded font-semibold">Post</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('product-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeProductModal() {
+      const m = document.getElementById('product-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function submitReview(e, id) {
+      e.preventDefault();
+      if (!state.user) { showToast('Sign in to post a review.'); openAuthModal('signin'); return; }
+      const text = document.getElementById(`review-input-${id}`).value.trim();
+      if (!text) return;
+      if (!state.reviewsByProduct[id]) state.reviewsByProduct[id] = [];
+      state.reviewsByProduct[id].unshift({ author: state.user.name, text });
+      if (window.persistUserState) window.persistUserState();
+      openProductModal(id);
+      showToast('Review posted!');
+    }
+
+    // CHECKOUT & ORDERS
+    function openCheckoutModal() {
+      if (!state.user) {
+        closeCart();
+        showToast('Please create an account or sign in to place an order.');
+        openAuthModal('signin');
+        return;
+      }
+      if (state.cart.length === 0) {
+        showToast('Your cart is empty.');
+        return;
+      }
+      closeCart();
+      document.getElementById('checkout-address').textContent = `${state.user.name} — ${state.location}`;
+      const { total } = getCartTotals();
+      document.getElementById('checkout-total-box').innerHTML = `<span>Order Total:</span><span>AED ${total.toLocaleString()}</span>`;
+      const m = document.getElementById('checkout-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeCheckoutModal() {
+      const m = document.getElementById('checkout-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function confirmPlaceOrder() {
+      if (!state.user) return;
+      const payment = document.querySelector('input[name="payment-method"]:checked').value;
+      const { total } = getCartTotals();
+      const items = state.cart.map(ci => {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        return { id: ci.id, title: p ? p.title : 'Product', price: p ? p.price : 0, qty: ci.qty, img: p ? p.img : '' };
+      });
+      const order = {
+        id: 'AE-' + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleDateString(),
+        total,
+        payment,
+        status: 'Processing',
+        cancelReason: '',
+        items
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      state.promoApplied = false;
+      updateCartUI();
+      closeCheckoutModal();
+      if (window.persistUserState) window.persistUserState();
+      showToast('Order placed successfully!');
+      openOrdersModal();
+    }
+
+    function openOrdersModal() {
+      const body = document.getElementById('orders-body');
+      if (!state.user) {
+        body.innerHTML = `<div class="text-center py-8">
+          <p class="text-sm text-gray-600 mb-3">Sign in to view your real order history.</p>
+          <button onclick="closeOrdersModal(); openAuthModal('signin')" class="amazon-btn-yellow rounded-full px-6 py-2 text-sm font-bold">Sign In</button>
+        </div>`;
+      } else if (state.orders.length === 0) {
+        body.innerHTML = `<div class="text-center py-10 text-gray-500 text-sm">You haven't placed any orders yet.</div>`;
+      } else {
+        body.innerHTML = state.orders.map(o => `
+          <div class="border rounded-lg overflow-hidden">
+            <div class="bg-[#F0F2F2] px-4 py-2.5 flex flex-wrap justify-between gap-2 text-xs">
+              <div><span class="text-gray-500">ORDER PLACED:</span> <b>${o.date}</b></div>
+              <div><span class="text-gray-500">TOTAL:</span> <b>AED ${o.total.toLocaleString()}</b></div>
+              <div><span class="text-gray-500">PAYMENT:</span> <b>${o.payment}</b></div>
+              <div><span class="text-gray-500">ORDER #</span> <b>${o.id}</b></div>
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${o.status === 'Cancelled' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${o.status}</span>
+                ${o.status !== 'Cancelled' ? `<button onclick="showCancelBox('${o.id}')" class="text-xs text-red-600 border border-red-200 px-3 py-1 rounded hover:bg-red-50 font-semibold">Cancel Order</button>` : ''}
+              </div>
+              ${o.cancelReason ? `<div class="text-xs text-red-700 bg-red-50 p-2 rounded">Cancelled Reason: <b>${o.cancelReason}</b></div>` : ''}
+              <div id="cancel-box-${o.id}" class="hidden bg-gray-50 border rounded p-3 space-y-2 mt-2">
+                <div class="text-xs font-bold">Select a reason for cancelling:</div>
+                <select id="cancel-select-${o.id}" class="w-full border rounded px-2 py-1.5 text-xs bg-white">
+                  ${CANCEL_REASONS.map(r => `<option value="${r}">${r}</option>`).join('')}
+                </select>
+                <div class="flex gap-2">
+                  <button onclick="confirmCancelOrder('${o.id}')" class="bg-red-600 text-white text-xs px-3 py-1.5 rounded font-bold">Confirm Cancellation</button>
+                  <button onclick="document.getElementById('cancel-box-${o.id}').classList.add('hidden')" class="border text-xs px-3 py-1.5 rounded bg-white">Keep Order</button>
+                </div>
+              </div>
+              <div class="divide-y pt-2">
+                ${o.items.map(it => `
+                  <div class="flex items-center gap-3 py-2">
+                    <img src="${it.img}" alt="${it.title}" class="w-12 h-12 object-cover rounded border" />
+                    <div class="flex-1 text-xs font-medium">${it.title}</div>
+                    <div class="text-xs font-bold">x${it.qty} · AED ${(it.price * it.qty).toLocaleString()}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      const m = document.getElementById('orders-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeOrdersModal() {
+      const m = document.getElementById('orders-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function showCancelBox(id) {
+      document.getElementById(`cancel-box-${id}`).classList.remove('hidden');
+    }
+    function confirmCancelOrder(id) {
+      const order = state.orders.find(o => o.id === id);
+      if (!order) return;
+      order.status = 'Cancelled';
+      order.cancelReason = document.getElementById(`cancel-select-${id}`).value;
+      if (window.persistUserState) window.persistUserState();
+      openOrdersModal();
+      showToast('Order cancelled');
+    }
+
+    // AUTH & ACCOUNT
+    function openAuthOrAccount() {
+      if (state.user) {
+        document.getElementById('account-info').textContent = `${state.user.name} (${state.user.email})`;
+        const m = document.getElementById('account-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      } else {
+        openAuthModal('signin');
+      }
+    }
+    function closeAccountModal() {
+      const m = document.getElementById('account-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openAuthModal(tab) {
+      switchAuthTab(tab || 'signin');
+      const m = document.getElementById('auth-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAuthModal() {
+      const m = document.getElementById('auth-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function switchAuthTab(tab) {
+      document.getElementById('auth-error').classList.add('hidden');
+      const isIn = tab === 'signin';
+      document.getElementById('signin-form').classList.toggle('hidden', !isIn);
+      document.getElementById('signup-form').classList.toggle('hidden', isIn);
+      document.getElementById('tab-signin').className = `flex-1 pb-2 border-b-2 ${isIn ? 'border-[#FF9900] text-[#0F1111]' : 'border-transparent text-gray-500'}`;
+      document.getElementById('tab-signup').className = `flex-1 pb-2 border-b-2 ${!isIn ? 'border-[#FF9900] text-[#0F1111]' : 'border-transparent text-gray-500'}`;
+    }
+    async function handleSignUpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const errBox = document.getElementById('auth-error');
+      const res = await window.cloudRegisterAccount({ name, email, password });
+      if (!res.ok) {
+        errBox.textContent = res.error;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      state.user = { name, email, password };
+      state.orders = [];
+      updateAuthUI();
+      closeAuthModal();
+      showToast(`Welcome, ${name}!`);
+    }
+    async function handleSignInSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const errBox = document.getElementById('auth-error');
+      const res = await window.cloudLoginAccount({ email, password });
+      if (!res.ok) {
+        errBox.textContent = res.error;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const acc = res.account;
+      state.user = { name: acc.name, email: acc.email, password: acc.password };
+      state.cart = acc.cart || [];
+      state.wishlist = acc.wishlist || [];
+      state.orders = acc.orders || [];
+      state.reviewsByProduct = acc.reviewsByProduct || {};
+      updateAuthUI();
+      updateCartUI();
+      updateWishlistBadges();
+      renderCatalog();
+      closeAuthModal();
+      showToast(`Welcome back, ${acc.name}!`);
+    }
+    async function handleSignOut() {
+      state.user = null;
+      state.orders = [];
+      if (window.cloudClearSession) await window.cloudClearSession();
+      updateAuthUI();
+      closeAccountModal();
+      showToast('Signed out');
+    }
+    function updateAuthUI() {
+      const greeting = state.user ? `Hello, ${state.user.name}` : 'Hello, Sign in';
+      document.getElementById('header-greeting').textContent = greeting;
+      document.getElementById('drawer-greeting').textContent = greeting;
+      document.getElementById('sync-dot').classList.toggle('hidden', !state.user);
+      document.getElementById('prefooter-signin').classList.toggle('hidden', !!state.user);
+      const card = document.getElementById('hero-account-card');
+      if (state.user) {
+        card.innerHTML = `
+          <h2 class="text-base font-bold mb-1">Welcome, ${state.user.name}</h2>
+          <p class="text-xs text-emerald-700 font-semibold mb-3">● All Devices Synced</p>
+          <button onclick="openOrdersModal()" class="w-full amazon-btn-yellow rounded-full py-2 text-xs font-bold">View Your Orders</button>
+        `;
+      } else {
+        card.innerHTML = `
+          <h2 class="text-base sm:text-lg font-bold mb-2">Sign in for the best experience</h2>
+          <button onclick="openAuthModal('signin')" class="w-full amazon-btn-yellow rounded-full py-2 text-xs sm:text-sm font-semibold shadow-sm">Sign in securely</button>
+          <button onclick="openAuthModal('signup')" class="w-full mt-2 text-xs text-[#007185] hover:underline">New customer? Create account</button>
+        `;
+      }
+    }
+
+    // LOCATION & MENU
+    function openLocationModal() {
+      const m = document.getElementById('location-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLocationModal() {
+      const m = document.getElementById('location-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function setLocation(loc, save) {
+      state.location = loc;
+      document.getElementById('header-location').textContent = loc;
+      closeLocationModal();
+      if (save && window.persistUserState) window.persistUserState();
+    }
+    function openMenuDrawer() { document.getElementById('menu-drawer').classList.remove('hidden'); }
+    function closeMenuDrawer() { document.getElementById('menu-drawer').classList.add('hidden'); }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHero();
+      renderShelves();
+      renderCatalog();
+      updateCartUI();
+      updateWishlistBadges();
+      setInterval(nextHero, 5500);
+    });
+  </script>
+
+  <!-- ==================== CLOUD & VERCEL STORAGE BACKEND ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'amazon-ae-vercel-store';
+    const hasFirebaseEnv = typeof __firebase_config !== 'undefined' && __firebase_config;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeAccount = null;
+
+    const LOCAL_ACCOUNTS_KEY = 'amazon_ae_accounts_v1';
+    const LOCAL_SESSION_KEY = 'amazon_ae_active_email_v1';
+
+    function normalizeEmailKey(email) {
+      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+    function getLocalAccounts() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}'); } catch { return {}; }
+    }
+    function setLocalAccounts(accounts) {
+      try { localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts)); } catch (e) { console.debug(e); }
+    }
+    function restoreAccountToState(acc) {
+      window.state.user = { name: acc.name, email: acc.email, password: acc.password };
+      window.state.cart = acc.cart || [];
+      window.state.wishlist = acc.wishlist || [];
+      window.state.orders = acc.orders || [];
+      window.state.reviewsByProduct = acc.reviewsByProduct || {};
+      if (acc.location) setLocation(acc.location, false);
+      updateAuthUI();
+      updateCartUI();
+      updateWishlistBadges();
+      renderCatalog();
+    }
+
+    async function initCloudBackend() {
+      try {
+        if (!hasFirebaseEnv) {
+          const savedEmail = localStorage.getItem(LOCAL_SESSION_KEY);
+          if (savedEmail) {
+            const acc = getLocalAccounts()[normalizeEmailKey(savedEmail)];
+            if (acc) restoreAccountToState(acc);
+          }
+          return;
+        }
+        const app = initializeApp(JSON.parse(__firebase_config));
+        db = getFirestore(app);
+        auth = getAuth(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+        const sessionRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'amazonSession', 'active');
+        const sessionSnap = await getDoc(sessionRef);
+        if (sessionSnap.exists() && sessionSnap.data().email) {
+          const email = sessionSnap.data().email;
+          const accSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'userAccounts', normalizeEmailKey(email)));
+          if (accSnap.exists()) {
+            restoreAccountToState(accSnap.data());
+            subscribeToAccount(email);
+          }
+        }
+      } catch (err) {
+        console.debug('Fallback storage active:', err);
+      }
+    }
+
+    function subscribeToAccount(email) {
+      if (!db || !currentUser) return;
+      if (unsubscribeAccount) unsubscribeAccount();
+      unsubscribeAccount = onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'userAccounts', normalizeEmailKey(email)), (snap) => {
+        if (!snap.exists() || !window.state.user) return;
+        const acc = snap.data();
+        window.state.cart = acc.cart || [];
+        window.state.wishlist = acc.wishlist || [];
+        window.state.orders = acc.orders || [];
+        updateCartUI();
+        updateWishlistBadges();
+        renderCatalog();
+      });
+    }
+
+    window.cloudRegisterAccount = async ({ name, email, password }) => {
+      const key = normalizeEmailKey(email);
+      const payload = { name, email, password, location: window.state.location, cart: window.state.cart, wishlist: window.state.wishlist, orders: [], reviewsByProduct: window.state.reviewsByProduct, updatedAt: Date.now() };
+      if (!db || !currentUser) {
+        const accounts = getLocalAccounts();
+        if (accounts[key]) return { ok: false, error: 'An account with this email already exists.' };
+        accounts[key] = payload;
+        setLocalAccounts(accounts);
+        localStorage.setItem(LOCAL_SESSION_KEY, email);
+        return { ok: true };
+      }
+      const accRef = doc(db, 'artifacts', appId, 'public', 'data', 'userAccounts', key);
+      if ((await getDoc(accRef)).exists()) return { ok: false, error: 'An account with this email already exists.' };
+      await setDoc(accRef, payload);
+      await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'amazonSession', 'active'), { email });
+      subscribeToAccount(email);
+      return { ok: true };
+    };
+
+    window.cloudLoginAccount = async ({ email, password }) => {
+      const key = normalizeEmailKey(email);
+      if (!db || !currentUser) {
+        const account = getLocalAccounts()[key];
+        if (!account) return { ok: false, error: 'No account found with that email.' };
+        if (account.password !== password) return { ok: false, error: 'Incorrect password.' };
+        localStorage.setItem(LOCAL_SESSION_KEY, email);
+        return { ok: true, account };
+      }
+      const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'userAccounts', key));
+      if (!snap.exists()) return { ok: false, error: 'No account found with that email.' };
+      const account = snap.data();
+      if (account.password !== password) return { ok: false, error: 'Incorrect password.' };
+      await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'amazonSession', 'active'), { email });
+      subscribeToAccount(email);
+      return { ok: true, account };
+    };
+
+    window.cloudClearSession = async () => {
+      if (unsubscribeAccount) unsubscribeAccount();
+      localStorage.removeItem(LOCAL_SESSION_KEY);
+      if (db && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'amazonSession', 'active'), { email: '' });
+      }
+    };
+
+    window.persistUserState = async () => {
+      if (!window.state.user) return;
+      const key = normalizeEmailKey(window.state.user.email);
+      const payload = { name: window.state.user.name, email: window.state.user.email, password: window.state.user.password, location: window.state.location, cart: window.state.cart, wishlist: window.state.wishlist, orders: window.state.orders, reviewsByProduct: window.state.reviewsByProduct, updatedAt: Date.now() };
+      if (!db || !currentUser) {
+        const accounts = getLocalAccounts();
+        accounts[key] = payload;
+        setLocalAccounts(accounts);
+        return;
+      }
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'userAccounts', key), payload, { merge: true });
+    };
+
+    initCloudBackend();
+  </script>
+</body>
+</html>
